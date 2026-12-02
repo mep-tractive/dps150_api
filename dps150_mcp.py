@@ -33,12 +33,17 @@ from dps150 import DPS150
 mcp = FastMCP(
     "FNIRSI DPS-150 Power Supply",
     instructions=(
-        "Controls an FNIRSI DPS-150 programmable DC power supply via USB serial. "
-        "The DPS-150 outputs 0-24V at 0-5A. Always connect() first, then use "
-        "other tools. The device has built-in safety: all voltage/current values "
-        "are validated against the device's reported maximums. disconnect() "
-        "automatically turns the output off. Protection thresholds (OVP, OCP, "
-        "OPP) can be set to prevent damage to connected circuits."
+        "Controls a REAL FNIRSI DPS-150 bench power supply attached to real circuits "
+        "via USB serial. If a `dps150` skill is available, load it before acting. "
+        "Always connect() first; max output voltage depends on the input supply, so "
+        "use the max_voltage/max_current reported by connect()/read_state(), never assume. "
+        "SAFETY: never enable output without explicit user confirmation of voltage, "
+        "current limit and the connected load. Before enabling, set OVP/OCP/OPP and a "
+        "conservative current limit, and use set_output() rather than output_on(). "
+        "After enabling, read_state(): if mode is unexpectedly CC or protection tripped, "
+        "turn output off and report. Never raise protections to bypass a trip. "
+        "Turn output off when done or on any doubt. disconnect() always turns output "
+        "off. Only one process can hold the serial port (MCP or CLI, not both)."
     ),
 )
 
